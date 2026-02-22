@@ -1,3 +1,34 @@
+# Leveraged Stablecoin Arbitrage Execution
+
+Off-chain bot that places leveraged trades on DeFi lending protocols based on fluctuations in stable pair prices.
+
+> [!IMPORTANT]
+> This is the **demo repository**. Active development continues in a private v2 repo with the following additional features already implemented.
+
+## What's New in v2
+
+- **Multi-Protocol Lending** — Seamlessly operates across Aave and Morpho Blue lending markets, automatically discovering and selecting optimal markets based on liquidity and yield. Supports both leveraged borrowing and passive vault earning strategies simultaneously, maximizing capital efficiency across protocols.
+
+- **Flash Loan Execution Engine** — Executes leveraged trades atomically in a single transaction using zero-fee flash loans. Supports combined operations (e.g., close one position and open another) without intermediate idle states, ensuring capital is always working.
+
+- **Smart DEX Aggregation** — Queries multiple DEX aggregators in parallel with a race-to-threshold architecture that returns the best-priced quote as fast as possible. Quotes are ranked net of gas costs, with automatic fallback to the next-best route if the top quote fails on-chain.
+
+- **Adaptive Slippage System** — Learns from historical trade outcomes to dynamically tune slippage tolerance per aggregator, tightening for reliable routes and loosening where needed — improving execution quality over time.
+
+- **Multi-Market Position Management** — Detects and automatically unwinds positions spread across multiple lending markets, prioritizing the safest exit sequence to minimize risk during rebalancing.
+
+- **High-Performance Signal Pipeline** — Rust-compiled WASM module accelerates core statistical computations (~14x faster than JS). Combined with RPC call batching, WebSocket block streaming, and aggressive caching, the system achieves low-latency signal detection and execution.
+
+- **Data Collection & Backtesting Mode** — Runs the full signal pipeline against live market data without executing trades, sweeping multiple parameter combinations in real time and logging results for offline strategy analysis and optimization.
+
+- **Pluggable Strategy Architecture** — Modular design allows swapping statistical methods, slippage modes, and aggregation strategies at the configuration level without code changes, supporting rapid experimentation across different market conditions.
+
+- **Interactive Management Terminal** — Built-in REPL with 15+ commands for live monitoring, quote testing, signal injection, runtime configuration changes, and position inspection — all without restarting the system.
+
+- **End-to-End Execution Profiling** — Built-in cycle-level timing analysis traces every phase of the execution pipeline, enabling continuous performance monitoring and bottleneck identification in production.
+
+---
+
 # Quick Start
 
 This repo executes Uniswap V3 data collection, Lido state tracking, swap execution, and aggregator-powered trades. The main entry point is `index.js`, which can be driven entirely from `config.csv` so you can monitor multiple pools with a single command.
